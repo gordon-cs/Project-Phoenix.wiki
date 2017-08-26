@@ -19,10 +19,13 @@ Because we do not own account and room assignment tables, these test users have 
 The following code snippets are already in the RciTrain database. I have placed there here as "backup". If something does happened and the views no longer have the unions, you should simply be able to copy and paste them back into the SQL Designer after the main select statement.
 
 _Room View_  
-Adds a fake apartment where we can place our test apartment residents.
+Adds two fake apartments where we can place our test apartment residents and RA
 ```
 UNION
-SELECT 'FWLR' as LOC_CDE, 'TAV' as BLDG_CDE, 'Tavilla Hall' as BUILDING_DESC, '999' as 'ROOM_CDE', 'FWLR-TAV999 AR-Apartment' as ROOM_DESC, 'AP' as ROOM_TYPE, 'AR-Apartment' as ROOM_TYPE_DESC, '0' as MAX_CAPACITY, N
+SELECT 'FWLR' as LOC_CDE, 'TAV' as BLDG_CDE, 'Tavilla Hall' as BUILDING_DESC, '999' as 'ROOM_CDE', 'FWLR-TAV999 AR-Apartment' as ROOM_DESC, 'AP' as ROOM_TYPE, 'AR-Apartment' as ROOM_TYPE_DESC, '0' as MAX_CAPACITY, NULL as ROOM_GENDER,  '9' as RM_WHICH_FLOOR
+UNION
+SELECT 'FWLR' as LOC_CDE, 'TAV' as BLDG_CDE, 'Tavilla Hall' as BUILDING_DESC, '1000' as 'ROOM_CDE', 'FWLR-TAV1000 AR-Apartment' as ROOM_DESC, 'AP' as ROOM_TYPE, 'AR-Apartment' as ROOM_TYPE_DESC, '0' as MAX_CAPACITY, NULL as ROOM_GENDER,  '9' as RM_WHICH_FLOOR
+
 ```
 
 _CurrentRD View_  
